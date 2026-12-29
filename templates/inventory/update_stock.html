@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Update product stock quantities in SmartStock.">
+    <title>Update Stock | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h2>SmartStock</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="/orders/">Orders</a></li>
+            <li><a href="/suppliers/">Suppliers</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="supplier-page">
+    <h1>Update Stock</h1>
+    <p class="page-description">
+        Manage inventory for {{ product.name }}.
+    </p>
+
+    <div class="supplier-form-card">
+        <p><strong>Product:</strong> {{ product.name }}</p>
+        <p><strong>SKU:</strong> {{ product.sku }}</p>
+        <p><strong>Current Stock:</strong> {{ product.stock_quantity }}</p>
+
+        <form method="POST" style="margin-top: 25px;">
+            {% csrf_token %}
+
+            <label for="action">Stock Action</label>
+            <select name="action" id="action" required>
+                <option value="add">Add Stock</option>
+                <option value="remove">Remove Stock</option>
+            </select>
+
+            <label for="quantity" style="margin-top: 18px;">Quantity</label>
+            <input type="number" name="quantity" id="quantity" min="1" required>
+
+            <button type="submit" class="btn">Update Stock</button>
+            <a href="{% url 'product_list' %}">Cancel</a>
+        </form>
+    </div>
+</section>
+
+</body>
+</html>

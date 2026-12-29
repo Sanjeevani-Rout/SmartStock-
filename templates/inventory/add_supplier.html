@@ -1,0 +1,41 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add a new supplier to the SmartStock inventory system.">
+    <title>Add Supplier | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h2>SmartStock</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="/orders/">Orders</a></li>
+            <li><a href="/suppliers/">Suppliers</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="supplier-page">
+    <h1>Add New Supplier</h1>
+    <p>Enter the supplier details below.</p>
+
+    <form method="POST" class="supplier-form-card">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Save Supplier</button>
+        <a href="{% url 'supplier_list' %}" style="margin-left: 15px;">Cancel</a>
+    </form>
+</section>
+
+</body>
+</html>

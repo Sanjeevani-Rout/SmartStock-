@@ -1,0 +1,42 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confirm supplier deletion in SmartStock.">
+    <title>Delete Supplier | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h2>SmartStock</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="/orders/">Orders</a></li>
+            <li><a href="/suppliers/">Suppliers</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="supplier-page">
+    <div class="supplier-form-card">
+        <h1>Delete Supplier</h1>
+        <p>Are you sure you want to delete <strong>{{ supplier.name }}</strong>?</p>
+        <p>Products linked to this supplier will remain in SmartStock, but their supplier field will become empty.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="background: #dc2626;">Yes, Delete Supplier</button>
+            <a href="{% url 'supplier_list' %}">Cancel</a>
+        </form>
+    </div>
+</section>
+
+</body>
+</html>

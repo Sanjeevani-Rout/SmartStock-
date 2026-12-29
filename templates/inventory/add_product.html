@@ -1,0 +1,55 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="/" class="logo">Smart<span>Stock.</span></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="tagline">INVENTORY MANAGEMENT</p>
+        <h2>Add New Product</h2>
+        <p class="section-description">
+            Enter the details below to add a product to your inventory.
+        </p>
+    </div>
+
+    <div style="max-width: 600px; margin: 40px auto; padding: 30px; background: #f7f9fc; border-radius: 12px; text-align: left;">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn" style="border: none; cursor: pointer;">
+                Save Product
+            </button>
+
+            <a href="/products/" class="secondary-btn">Cancel</a>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SmartStock. All Rights Reserved.</p>
+    <p>Smart Inventory. Smarter Business.</p>
+</footer>
+
+</body>
+</html>

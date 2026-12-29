@@ -1,0 +1,75 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View supplier information and associated products in SmartStock.">
+    <title>Supplier Details | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h2>SmartStock</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="/orders/">Orders</a></li>
+            <li><a href="/suppliers/">Suppliers</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="supplier-page">
+    <h1>{{ supplier.name }}</h1>
+    <p class="page-description">Supplier information and associated inventory.</p>
+
+    <div class="supplier-form-card">
+        <h2>Contact Information</h2>
+        <p><strong>Email:</strong> {{ supplier.email|default:"Not provided" }}</p>
+        <p><strong>Phone:</strong> {{ supplier.phone }}</p>
+        <p><strong>Address:</strong> {{ supplier.address|default:"Not provided" }}</p>
+    </div>
+
+    <h2 style="margin-top: 35px;">Products Supplied</h2>
+
+    <div class="supplier-table-wrapper" style="margin-top: 20px;">
+        <table class="supplier-table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>₹{{ product.price }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No products are currently linked to this supplier.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p style="margin-top: 25px;">
+        <a href="{% url 'supplier_list' %}">← Back to Suppliers</a>
+    </p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartStock is a smart inventory and order management platform designed to simplify stock tracking and business operations.">
+    <meta name="keywords" content="inventory management, stock management, order tracking, SmartStock">
+    <meta property="og:title" content="SmartStock | Smart Inventory Management">
+<meta property="og:description" content="Simplify inventory management, track orders and monitor stock with SmartStock.">
+<meta property="og:type" content="website">
+    <title>SmartStock | Smart Inventory Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">Smart<span>Stock.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/products/">Products</a></li>
+                <li><a href="/orders/">Orders</a></li>
+                <li><a href="/suppliers/">Suppliers</a></li>
+            </ul>
+
+            <a href="#services" class="nav-btn">Explore Features</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">SMART INVENTORY. SMARTER BUSINESS.</p>
+
+            <h1>Take Control of Your
+                <span>Inventory.</span>
+            </h1>
+
+            <p class="hero-description">
+                Simplify inventory management, track orders,
+                monitor stock levels and manage your business
+                operations from one platform.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="primary-btn">Explore Platform</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="dashboard-heading">
+                <h3>Inventory Overview</h3>
+                <span class="live-status">● Database Connected</span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <p>Total Products</p>
+                    <h2>{{ total_products }}</h2>
+                </div>
+
+                <div class="stat-box">
+                    <p>Active Orders</p>
+                    <h2>{{ active_orders }}</h2>
+                </div>
+
+                <div class="stat-box">
+                    <p>Low Stock Items</p>
+                    <h2>{{ low_stock_items }}</h2>
+                </div>
+
+                <div class="stat-box">
+                    <p>Suppliers</p>
+                    <h2>{{ total_suppliers }}</h2>
+                </div>
+            </div>
+
+            <p class="preview-note">
+                Live statistics from your SmartStock database.
+            </p>
+
+            <!-- Low Stock Alerts -->
+            <div class="low-stock-alert">
+                <h3>Low Stock Alerts</h3>
+
+                {% for product in low_stock_products %}
+                    <div class="alert-item">
+                        <span>{{ product.name }}</span>
+                        <span>{{ product.stock_quantity }} left</span>
+                    </div>
+                {% empty %}
+                    <p>All products have sufficient stock.</p>
+                {% endfor %}
+            </div>
+                        <!-- Recent Orders -->
+            <div class="low-stock-alert" style="background: #eff6ff; border-color: #bfdbfe;">
+                <h3 style="color: #1d4ed8;">Recent Orders</h3>
+
+                {% for order in recent_orders %}
+                    <div class="alert-item" style="border-color: #bfdbfe;">
+                        <span>
+                            #{{ order.id }} - {{ order.customer_name }}
+                        </span>
+                        <span>{{ order.status }}</span>
+                    </div>
+                {% empty %}
+                    <p>No orders have been placed yet.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="section-heading">
+            <p class="tagline">ABOUT SMARTSTOCK</p>
+            <h2>Inventory Management Made Simple</h2>
+        </div>
+
+        <p class="section-description">
+            SmartStock is an inventory and order management
+            solution designed to help businesses organize their
+            products, monitor stock availability and manage
+            daily inventory operations efficiently.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+        <div class="section-heading">
+            <p class="tagline">WHAT WE OFFER</p>
+            <h2>Powerful Features for Your Business</h2>
+        </div>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Inventory Management</h3>
+                <p>
+                    Organize products, maintain stock records
+                    and manage inventory information.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Stock Monitoring</h3>
+                <p>
+                    Monitor available stock and identify
+                    products that need replenishment.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛒</div>
+                <h3>Order Management</h3>
+                <p>
+                    Organize customer orders and track
+                    their processing status.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Supplier Management</h3>
+                <p>
+                    Maintain supplier details and organize
+                    supplier-related information.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+    <div class="section-heading">
+        <p class="tagline">GET IN TOUCH</p>
+        <h2>Let's Connect</h2>
+        <p class="section-description">
+            Have questions about SmartStock? Send us a message.
+        </p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'contact' %}" class="supplier-form-card" style="margin: 25px auto;">
+        {% csrf_token %}
+
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+<a href="https://wa.me/?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20SmartStock."
+   target="_blank"
+   rel="noopener noreferrer"
+   class="whatsapp-button">
+    Chat on WhatsApp
+</a>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SmartStock. All Rights Reserved.</p>
+        <p>Smart Inventory. Smarter Business.</p>
+    </footer>
+
+</body>
+</html>
+

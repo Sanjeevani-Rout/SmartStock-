@@ -1,0 +1,163 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage and monitor your inventory with SmartStock.">
+    <title>Products | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SmartStock</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="{% url 'add_product' %}">Add Product</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="section">
+        <h1>Product Inventory</h1>
+        <p>View and manage all your inventory products.</p>
+        <div style="margin: 20px 0;">
+    <input
+        type="text"
+        id="productSearch"
+        placeholder="Search by product name, SKU or category..."
+        style="width: 100%; max-width: 450px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+    >
+</div>
+
+        <a href="{% url 'add_product' %}" class="primary-btn">
+            + Add New Product
+        </a>
+
+        <div style="overflow-x: auto; margin-top: 30px;">
+            <table style="width: 100%; border-collapse: collapse; background: white;">
+
+                <thead>
+                    <tr style="background: #f1f5f9; text-align: left;">
+                        <th style="padding: 15px;">Product</th>
+                        <th style="padding: 15px;">SKU</th>
+                        <th style="padding: 15px;">Category</th>
+                        <th style="padding: 15px;">Price</th>
+                        <th style="padding: 15px;">Stock</th>
+                        <th style="padding: 15px;">Status</th>
+                        <th style="padding: 15px;">Actions</th>
+            
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr class="product-row" style="border-bottom: 1px solid #e2e8f0;">
+
+                        <td style="padding: 15px;">
+                            {{ product.name }}
+                        </td>
+
+                        <td style="padding: 15px;">
+                            {{ product.sku }}
+                        </td>
+
+                        <td style="padding: 15px;">
+                            {{ product.category }}
+                        </td>
+
+                        <td style="padding: 15px;">
+                            ₹{{ product.price }}
+                        </td>
+
+                        <td style="padding: 15px;">
+                            {{ product.stock_quantity }}
+                        </td>
+
+                        <td style="padding: 15px;">
+                            {% if product.is_low_stock %}
+                                <span style="color: #dc2626; font-weight: bold;">
+                                    Low Stock
+                                </span>
+                            {% else %}
+                                <span style="color: #16a34a; font-weight: bold;">
+                                    In Stock
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td style="padding: 15px;">
+                            <a href="{% url 'edit_product' product.pk %}"
+                               class="primary-btn">
+                                Edit
+                            </a>
+                            <a href="{% url 'delete_product' product.pk %}"
+                               class="primary-btn"
+                               style="background: #dc2626; margin-left: 5px;">
+                               Delete
+                            </a>
+                            <a href="{% url 'update_stock' product.pk %}"
+   class="primary-btn"
+   style="background: #16a34a; margin-left: 5px;">
+    Update Stock
+</a>
+                        </td>
+
+                    </tr>
+                    <tr id="noResults" style="display: none;">
+    <td colspan="7" style="padding: 20px; text-align: center; color: #dc2626;">
+        No matching products found.
+    </td>
+</tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="padding: 20px; text-align: center;">
+                            No products available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <br>
+
+        <a href="/" class="primary-btn">
+            Back to Home
+        </a>
+
+    </section>
+<script>
+    const searchInput = document.getElementById("productSearch");
+    const productRows = document.querySelectorAll(".product-row");
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase();
+        let visibleCount = 0;
+
+        productRows.forEach(function (row) {
+            const productDetails = row.innerText.toLowerCase();
+
+            if (productDetails.includes(searchValue)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 && searchValue !== "" ? "table-row" : "none";
+    });
+</script>    
+
+</body>
+</html>
+

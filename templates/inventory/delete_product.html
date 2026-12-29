@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Product | SmartStock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SmartStock</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="{% url 'add_product' %}">Add Product</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="section">
+        <div class="form-container">
+            <h1>Delete Product</h1>
+
+            <p>Are you sure you want to delete
+                <strong>{{ product.name }}</strong>?
+            </p>
+
+            <p>This action cannot be undone.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="primary-btn"
+                    style="background: #dc2626;">
+                    Yes, Delete Product
+                </button>
+
+                <a href="{% url 'product_list' %}" class="primary-btn">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>
